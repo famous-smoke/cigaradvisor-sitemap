@@ -1,0 +1,56 @@
+# Rebuild cigaradvisor/sitemap.xml from the live Webflow CMS every day (LSD-6534).
+# Commits only when the sitemap changed. A failed run emails whoever is set to get
+# workflow failure notifications (by default, whoever last edited this workflow).
+name: Rebuild Cigar Advisor sitemap
+
+on:
+  schedule:
+    - cron: "17 9 * * *"   # 09:17 UTC daily (4:17 or 5:17 a.m. Eastern)
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commit the sitemap
+  pages: write      # request a Pages build after the commit
+
+concurrency:
+  group: sitemap
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build from the live Webflow CMS, checking new URLs
+        env:
+          WEBFLOW_API_TOKEN: ${{ secrets.WEBFLOW_API_TOKEN }}
+        run: python3 scripts/build_sitemap.py --check
+
+      - name: Commit if the sitemap changed
+        id: commit
+        run: |
+          if git diff --quiet -- cigaradvisor/sitemap.xml; then
+            echo "Sitemap unchanged; nothing to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add cigaradvisor/sitemap.xml
+          count=$(grep -c '<loc>' cigaradvisor/sitemap.xml)
+          git commit -m "Rebuild Cigar Advisor sitemap from Webflow: ${count} URLs (LSD-6534)"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Request a Pages build
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Pushes made with the workflow token may not start a Pages build on their own.
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent
