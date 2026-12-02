@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PLACEHOLDER (LSD-6533): the 16 fixed pages only. Replace with the full sitemap_build.py output (2,320 URLs) before the 12/3 Fastly staging test. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.famous-smoke.com/cigaradvisor</loc></url>
+  <url><loc>https://www.famous-smoke.com/cigaradvisor/author</loc></url>
+  <url><loc>https://www.famous-smoke.com/cigaradvisor/buying-guides</loc></url>
+  <url><loc>https://www.famous-smoke.com/cigaradvisor/cigars-101</loc></url>
+  <url><loc>https://www.famous-smoke.com/cigaradvisor/cigar-lifestyle</loc></url>
+  <url><loc>https://www.famous-smoke.com/cigaradvisor/cigar-humidification</loc></url>
+  <url><loc>https://www.famous-smoke.com/cigaradvisor/cigar-makers</loc></url>
+  <url><loc>https://www.famous-smoke.com/cigaradvisor/cuban-cigar-guides</loc></url>
+  <url><loc>https://www.famous-smoke.com/cigaradvisor/cigar-reviews</loc></url>
+  <url><loc>https://www.famous-smoke.com/cigaradvisor/industry-news</loc></url>
+  <url><loc>https://www.famous-smoke.com/cigaradvisor/cocktail</loc></url>
+  <url><loc>https://www.famous-smoke.com/cigaradvisor/about-us</loc></url>
+  <url><loc>https://www.famous-smoke.com/cigaradvisor/cigar-contest</loc></url>
+  <url><loc>https://www.famous-smoke.com/cigaradvisor/official-contest-rules</loc></url>
+  <url><loc>https://www.famous-smoke.com/cigaradvisor/videos</loc></url>
+  <url><loc>https://www.famous-smoke.com/cigaradvisor/cigar-guides</loc></url>
+</urlset>
