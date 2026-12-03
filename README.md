@@ -7,7 +7,7 @@ Webflow. Public on purpose: a sitemap is public by design, and nothing else live
 
 | File | Public URL (served by Fastly) | Source |
 |---|---|---|
-| `cigaradvisor/sitemap.xml` | https://www.famous-smoke.com/cigaradvisor/sitemap.xml | `sitemap_build.py` in [cigaradvisor-webflow-migration](https://github.com/famous-smoke/cigaradvisor-webflow-migration) |
+| `cigaradvisor/sitemap.xml` | https://www.famous-smoke.com/cigaradvisor/sitemap.xml | `scripts/build_sitemap.py`, rebuilt daily from the live Webflow CMS (see Daily rebuild below) |
 | `cigaradvisor/sitemap_index.xml` | https://www.famous-smoke.com/cigaradvisor/sitemap_index.xml | static, one entry; robots.txt already lists this URL |
 | `cigars-for-beginners/sitemap.xml` | https://www.famous-smoke.com/cigars-for-beginners/sitemap.xml | static: the guide home and its 5 chapters |
 | `cigars-for-beginners/sitemap_index.xml` | https://www.famous-smoke.com/cigars-for-beginners/sitemap_index.xml | static, one entry; robots.txt already lists this URL |
