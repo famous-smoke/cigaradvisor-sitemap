@@ -31,9 +31,10 @@ from xml.sax.saxutils import escape
 API = os.environ.get("WEBFLOW_API_BASE", "https://api.webflow.com/v2")
 HOST = "https://www.famous-smoke.com"
 MOUNT = "/cigaradvisor"
-# New URLs are checked here, not on www: the Webflow site is the origin either way, and
-# before go-live www/cigaradvisor is still AEM.
-CHECK_BASE = os.environ.get("CHECK_BASE", "https://cigar-advisor.webflow.io")
+# New URLs are checked on the origin domain that Fastly pulls /cigaradvisor from (LSD-5670,
+# LSD-6548), so a URL is only listed once the published site www serves has it. Not on
+# cigar-advisor.webflow.io, which is the editors' staging preview and can differ from it.
+CHECK_BASE = os.environ.get("CHECK_BASE", "https://cigaradvisor-origin.famous-smoke.com")
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                    "cigaradvisor", "sitemap.xml")
 MAX_DROP = 0.05   # refuse to shrink the sitemap by more than 5% in one run

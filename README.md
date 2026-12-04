@@ -29,7 +29,8 @@ rewrites `cigaradvisor/sitemap.xml`. The workflow commits only when the file cha
 
 - **Secret:** `WEBFLOW_API_TOKEN`, a Webflow site token with CMS read access only.
 - **`<lastmod>`** is each article's `published-date`, not Webflow's last-published time.
-- **It refuses to write** when a new URL isn't 200 on cigar-advisor.webflow.io, when a collection
+- **It refuses to write** when a new URL isn't 200 on cigaradvisor-origin.famous-smoke.com (the
+  origin Fastly serves www from; cigar-advisor.webflow.io is only the staging preview), when a collection
   comes back empty, or when the URL count falls by more than 5%. The run then fails and GitHub
   emails the workflow's failure contact.
 - **New fixed pages** (not CMS items) go in `SITE_PAGES` in the script.
