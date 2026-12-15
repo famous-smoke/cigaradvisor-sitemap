@@ -8,8 +8,9 @@ Runs daily in GitHub Actions (.github/workflows/sitemap.yml) and can be run by h
 
 Lists only *live* (published) items from the 9 category collections and the authors
 collection, so drafts and archived items never get in. <lastmod> is each article's own
-`published-date`, not Webflow's lastPublished: a bulk publish on 2026-11-24 set
-lastPublished on every item, which would tell search engines everything changed that day.
+`last-updated` when set, else its `published-date` (LSD-6638), the same date the byline shows.
+Not Webflow's lastPublished: a bulk publish on 2026-11-24 set lastPublished on every item,
+which would tell search engines everything changed that day.
 
 It writes the file and stops. The workflow commits only when the file changed. Standard
 library only. The token needs CMS read access and nothing else.
@@ -113,7 +114,7 @@ def collect(token):
             raise ApiError(f"{category} returned no live items")
         for i in sorted(items, key=lambda i: i["fieldData"]["slug"]):
             fd = i["fieldData"]
-            lastmod = (fd.get("published-date") or "")[:10] or None
+            lastmod = (fd.get("last-updated") or fd.get("published-date") or "")[:10] or None
             rows.append((f"{MOUNT}/{category}/{fd['slug']}", lastmod))
     seen, out = set(), []
     for path, lastmod in rows:
